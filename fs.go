@@ -82,6 +82,13 @@ func (v ValvePakRef) Resolve(i ValvePakIndex) string {
 	if v.Name == "" {
 		panic("vpk name is required")
 	}
+	if i == ValvePakIndexR1Delta {
+		side := "client"
+		if strings.HasPrefix(v.Name, "server_") {
+			side = "server"
+		}
+		return filepath.Join(v.Path, side+"_mp_delta_common.bsp.pak000_000.vpk")
+	}
 	var fn string
 	if i == ValvePakIndexDir {
 		fn = v.Prefix

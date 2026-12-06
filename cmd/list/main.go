@@ -128,7 +128,7 @@ func main() {
 		}
 	}
 	if Flags.Test {
-		fmt.Fprintf(os.Stderr, "%d/%d files valid", testErrCount, len(r.Root.File))
+		fmt.Fprintf(os.Stderr, "%d/%d files valid\n", len(r.Root.File)-testErrCount, len(r.Root.File))
 		if testErrCount != 0 {
 			os.Exit(1)
 		}
